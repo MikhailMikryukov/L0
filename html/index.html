@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    <label>Номер заказа:</label>
+    <input id="order_id" type="text" required>
+    <a id="link" href="">
+        <button type="submit" onclick="sendFormData()">Отправить</button>
+    </a>
+    <p id="response"></p>
+
+<script>
+    async function sendFormData() {
+        // 1. Получаем данные формы
+        const orderId = document.getElementById('order_id').value;
+        const Url = `/order/${orderId}`;
+        document.getElementById('link').href = Url;
+
+        try {
+            // 2. Выполняем GET-запрос с помощью fetch()
+            const response = await fetch(Url);
+
+            // Проверяем, успешен ли запрос
+            if (!response.ok) {
+                throw new Error(`Ошибка HTTP: ${response.status}`);
+            }
+
+            // 3. Получаем ответ в формате JSON
+            const result = await response.json();
+
+            // Обрабатываем полученные данные
+            console.log('Server response:', result);
+            // Вставка результата на страницу
+            document.getElementById("response").innerText = result.toString()
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+</script>
+</body>
+</html>
